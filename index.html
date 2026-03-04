@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>谢亮迪个人官网</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#1e40af',
+                        dark: '#0f172a',
+                        darker: '#0b1120',
+                        light: '#f8fafc',
+                        accent: '#93c5fd',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                    },
+                },
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+            .bg-gradient-dark {
+                background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            }
+            .bg-gradient-blue {
+                background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            }
+            .glass-effect {
+                background: rgba(15, 23, 42, 0.7);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            .card-hover {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .card-hover:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.1), 0 10px 10px -5px rgba(59, 130, 246, 0.04), 0 0 20px rgba(59, 130, 246, 0.2);
+            }
+            .timeline-line {
+                position: absolute;
+                left: 50%;
+                top: 0;
+                bottom: 0;
+                width: 2px;
+                background: linear-gradient(to bottom, #3b82f6, #60a5fa);
+                transform: translateX(-50%);
+            }
+            .progress-bar {
+                position: relative;
+                overflow: hidden;
+                background: rgba(59, 130, 246, 0.1);
+                border-radius: 9999px;
+                transition: all 0.3s ease;
+            }
+            .progress-bar::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                height: 100%;
+                width: var(--width, 0%);
+                background: linear-gradient(90deg, #3b82f6, #93c5fd);
+                border-radius: 9999px;
+                box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+                animation: breathe 3s ease-in-out infinite;
+                transition: width 0.1s ease;
+            }
+            .progress-bar:hover {
+                transform: scale(1.02);
+                box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
+            }
+            .progress-bar:hover::after {
+                box-shadow: 0 0 15px rgba(59, 130, 246, 0.8);
+            }
+            @keyframes breathe {
+                0%, 100% {
+                    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+                }
+                50% {
+                    box-shadow: 0 0 15px rgba(59, 130, 246, 0.8);
+                }
+            }
+            .parallax {
+                transform: translateZ(0);
+            }
+            .glow {
+                box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+            }
+        }
+    </style>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        #particles-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .gradient-lines {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        .line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.5), transparent);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+        .section {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="font-sans bg-dark text-light">
+    <!-- 粒子背景 -->
+    <canvas id="particles-bg"></canvas>
+    <!-- 渐变线条背景 -->
+    <div class="gradient-lines">
+        <div class="line w-64 h-1 top-1/4 right-1/4" style="animation-delay: 0s"></div>
+        <div class="line w-80 h-1 top-1/3 right-1/3" style="animation-delay: 1s"></div>
+        <div class="line w-96 h-1 top-1/2 right-1/2" style="animation-delay: 2s"></div>
+        <div class="line w-72 h-1 top-2/3 right-1/4" style="animation-delay: 3s"></div>
+        <div class="line w-60 h-1 top-3/4 right-1/3" style="animation-delay: 4s"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full bg-transparent z-50 transition-all duration-500">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-white font-semibold text-xl tracking-wide">谢亮迪</a>
+            <div class="hidden md:flex space-x-10">
+                <a href="#home" class="text-white/90 hover:text-white transition-colors">首页</a>
+                <a href="#about" class="text-white/90 hover:text-white transition-colors">关于我</a>
+                <a href="#skills" class="text-white/90 hover:text-white transition-colors">技能专长</a>
+                <a href="#projects" class="text-white/90 hover:text-white transition-colors">项目案例</a>
+                <a href="#workflow" class="text-white/90 hover:text-white transition-colors">工作流程</a>
+                <a href="#contact" class="text-white/90 hover:text-white transition-colors">联系我</a>
+            </div>
+            <!-- AI词语搜索模块 -->
+            <div class="hidden md:block relative">
+                <div class="flex items-center space-x-2">
+                    <input type="text" id="search-input" placeholder="输入词语搜索..." class="glass-effect px-4 py-2 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary w-64 transition-all">
+                    <button id="search-btn" class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-lg transition-all hover:scale-105 hover:shadow-lg hover:shadow-primary/30">
+                        <i class="fa fa-search"></i>
+                    </button>
+                </div>
+                <!-- 搜索结果 -->
+                <div id="search-results" class="absolute top-full right-0 mt-2 glass-effect rounded-xl shadow-lg p-4 w-80 hidden">
+                    <div id="loading" class="flex justify-center items-center py-4 hidden">
+                        <div class="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+                    </div>
+                    <div id="results-content" class="space-y-4">
+                        <!-- 搜索结果将在这里动态生成 -->
+                    </div>
+                    <button id="clear-btn" class="mt-4 text-sm text-gray-400 hover:text-primary transition-colors">
+                        清空
+                    </button>
+                </div>
+            </div>
+            <button id="menu-toggle" class="md:hidden text-white">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="md:hidden glass-effect shadow-lg hidden absolute w-full">
+            <div class="container mx-auto px-6 py-4 flex flex-col space-y-4">
+                <a href="#home" class="text-white hover:text-primary transition-colors py-2">首页</a>
+                <a href="#about" class="text-white hover:text-primary transition-colors py-2">关于我</a>
+                <a href="#skills" class="text-white hover:text-primary transition-colors py-2">技能专长</a>
+                <a href="#projects" class="text-white hover:text-primary transition-colors py-2">项目案例</a>
+                <a href="#workflow" class="text-white hover:text-primary transition-colors py-2">工作流程</a>
+                <a href="#contact" class="text-white hover:text-primary transition-colors py-2">联系我</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 全屏Hero区 -->
+    <section id="home" class="min-h-screen flex items-center relative overflow-hidden section">
+        <div class="container mx-auto px-6 relative z-10 hero-content">
+            <div class="max-w-3xl">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight animate-fade-in">
+                    谢亮迪
+                </h1>
+                <p class="text-xl md:text-2xl text-white/90 mb-8 animate-slide-up" style="animation-delay: 0.2s">
+                    AI训练师
+                </p>
+                <p class="text-xl text-primary mb-10 max-w-2xl animate-slide-up" style="animation-delay: 0.4s">
+                    数据标注与质控 | 模型微调 | SOP标准化 | 项目管理 | 团队培训
+                </p>
+                <p class="text-white/80 mb-10 max-w-2xl animate-slide-up" style="animation-delay: 0.4s">
+                    从室内设计师到AI训练师，专注于将业务理解转化为高质量的AI模型，为企业提供端到端的AI训练解决方案。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 animate-slide-up" style="animation-delay: 0.6s">
+                    <a href="#contact" class="bg-primary text-white font-medium py-3 px-8 rounded-lg hover:bg-secondary transition-all">
+                        联系合作
+                    </a>
+                    <a href="#projects" class="border border-primary text-primary font-medium py-3 px-8 rounded-lg hover:bg-primary/10 transition-all">
+                        查看项目
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="py-24 bg-darker section">
+        <div class="container mx-auto px-6">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center">关于我</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 md:order-1">
+                        <div class="space-y-6">
+                            <div class="animate-slide-up" data-aos="fade-up">
+                                <h3 class="text-xl font-semibold mb-3 text-primary">职业背景</h3>
+                                <p class="text-gray-300 leading-relaxed">
+                                    拥有6年室内设计师行业经验，成功转型为AI训练师。凭借对业务流程的深刻理解，能够快速识别企业需求，为AI模型训练提供精准的业务指导。
+                                </p>
+                            </div>
+                            <div class="animate-slide-up" data-aos="fade-up" style="animation-delay: 0.2s">
+                                <h3 class="text-xl font-semibold mb-3 text-primary">专业领域</h3>
+                                <p class="text-gray-300 leading-relaxed">
+                                    专注于数据标注质控、模型微调优化、SOP体系搭建、项目管理和团队培训。擅长将复杂的业务需求转化为可执行的AI训练方案，确保项目高质量交付。
+                                </p>
+                            </div>
+                            <div class="animate-slide-up" data-aos="fade-up" style="animation-delay: 0.4s">
+                                <h3 class="text-xl font-semibold mb-3 text-primary">核心优势</h3>
+                                <p class="text-gray-300 leading-relaxed">
+                                    具备业务理解、数据治理、流程标准化、项目落地与团队管理的综合能力，能够为企业提供从需求分析到模型部署的全流程AI训练服务。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <div class="glass-effect p-8 rounded-2xl shadow-lg">
+                            <div class="text-center">
+                                <div class="w-32 h-32 rounded-full overflow-hidden mx-auto mb-6 border-4 border-primary/20 shadow-lg glow">
+                                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=teddy%20bear%20with%20santa%20hat%20and%20red%20scarf%2C%20christmas%20theme%2C%20cute%20plush%20toys&image_size=square" alt="谢亮迪" class="w-full h-full object-cover">
+                                </div>
+                                <h4 class="text-xl font-semibold mb-2">AI训练师</h4>
+                                <p class="text-gray-400">专注AI模型训练与业务落地</p>
+                                <div class="mt-6 flex justify-center space-x-4">
+                                    <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                                        <i class="fa fa-weixin text-xl"></i>
+                                    </a>
+                                    <a href="https://github.com" class="text-gray-400 hover:text-primary transition-colors">
+                                        <i class="fa fa-github text-xl"></i>
+                                    </a>
+                                    <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                                        <i class="fa fa-linkedin text-xl"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能专长 -->
+    <section id="skills" class="py-24 bg-dark section">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center">技能专长</h2>
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- 技能卡片1 -->
+                    <div class="glass-effect p-8 rounded-xl shadow-sm card-hover">
+                        <div class="text-primary text-3xl mb-6">
+                            <i class="fa fa-database"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4">数据标注与质控</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium">标注准确率</span>
+                                    <span class="text-sm text-accent font-semibold">90%</span>
+                                </div>
+                                <div class="h-2 rounded-full progress-bar" data-value="90"></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium">数据治理</span>
+                                    <span class="text-sm text-accent font-semibold">85%</span>
+                                </div>
+                                <div class="h-2 rounded-full progress-bar" data-value="85"></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium">质量控制</span>
+                                    <span class="text-sm text-accent font-semibold">88%</span>
+                                </div>
+                                <div class="h-2 rounded-full progress-bar" data-value="88"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 技能卡片2 -->
+                    <div class="glass-effect p-8 rounded-xl shadow-sm card-hover">
+                        <div class="text-primary text-3xl mb-6">
+                            <i class="fa fa-brain"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4">模型训练与调优</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium">参数调优</span>
+                                    <span class="text-sm text-accent font-semibold">85%</span>
+                                </div>
+                                <div class="h-2 rounded-full progress-bar" data-value="85"></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium">数据增强</span>
+                                    <span class="text-sm text-accent font-semibold">80%</span>
+                                </div>
+                                <div class="h-2 rounded-full progress-bar" data-value="80"></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium">模型评估</span>
+                                    <span class="text-sm text-accent font-semibold">82%</span>
+                                </div>
+                                <div class="h-2 rounded-full progress-bar" data-value="82"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 技能卡片3 -->
+                    <div class="glass-effect p-8 rounded-xl shadow-sm card-hover">
+                        <div class="text-primary text-3xl mb-6">
+                            <i class="fa fa-list-alt"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4">SOP标准化与流程</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium">流程设计</span>
+                                    <span class="text-sm text-accent font-semibold">90%</span>
+                                </div>
+                                <div class="h-2 rounded-full progress-bar" data-value="90"></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium">标准化文档</span>
+                                    <span class="text-sm text-accent font-semibold">85%</span>
+                                </div>
+                                <div class="h-2 rounded-full progress-bar" data-value="85"></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium">流程优化</span>
+                                    <span class="text-sm text-accent font-semibold">88%</span>
+                                </div>
+                                <div class="h-2 rounded-full progress-bar" data-value="88"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 技能卡片4 -->
+                    <div class="glass-effect p-8 rounded-xl shadow-sm card-hover">
+                        <div class="text-primary text-3xl mb-6">
+                            <i class="fa fa-users"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4">项目管理与团队培训</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium">项目规划</span>
+                                    <span class="text-sm text-accent font-semibold">85%</span>
+                                </div>
+                                <div class="h-2 rounded-full progress-bar" data-value="85"></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium">团队管理</span>
+                                    <span class="text-sm text-accent font-semibold">80%</span>
+                                </div>
+                                <div class="h-2 rounded-full progress-bar" data-value="80"></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium">培训指导</span>
+                                    <span class="text-sm text-accent font-semibold">85%</span>
+                                </div>
+                                <div class="h-2 rounded-full progress-bar" data-value="85"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目案例 -->
+    <section id="projects" class="py-24 bg-darker section">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center">项目案例</h2>
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- 项目卡片1 -->
+                    <div class="glass-effect rounded-xl overflow-hidden shadow-sm card-hover">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=AI%20data%20annotation%20project%2C%20data%20labeling%2C%20machine%20learning%2C%20dark%20blue%20background%2C%20modern%20tech%20style&image_size=landscape_16_9" alt="AI标注项目" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-xl font-semibold mb-3">AI标注项目</h3>
+                            <p class="text-gray-300 mb-6">
+                                完成大规模图像标注项目，标注准确率达到98%以上，为客户提供高质量的训练数据，显著提升模型性能。
+                            </p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-400">数据标注</span>
+                                <a href="#" class="text-primary hover:underline flex items-center">
+                                    查看详情 <i class="fa fa-arrow-right ml-2 text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 项目卡片2 -->
+                    <div class="glass-effect rounded-xl overflow-hidden shadow-sm card-hover">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=AI%20model%20optimization%20project%2C%20machine%20learning%20model%20training%2C%20performance%20improvement%2C%20dark%20blue%20background%2C%20modern%20tech%20style&image_size=landscape_16_9" alt="模型优化项目" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-xl font-semibold mb-3">模型优化项目</h3>
+                            <p class="text-gray-300 mb-6">
+                                通过参数调优和数据增强，将模型准确率提升15%，显著提高了模型的性能和稳定性，满足客户业务需求。
+                            </p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-400">模型调优</span>
+                                <a href="#" class="text-primary hover:underline flex items-center">
+                                    查看详情 <i class="fa fa-arrow-right ml-2 text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 项目卡片3 -->
+                    <div class="glass-effect rounded-xl overflow-hidden shadow-sm card-hover">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=SOP%20standardization%20project%2C%20business%20process%20flowchart%2C%20workflow%20automation%2C%20dark%20blue%20background%2C%20modern%20tech%20style&image_size=landscape_16_9" alt="SOP搭建项目" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-xl font-semibold mb-3">SOP搭建项目</h3>
+                            <p class="text-gray-300 mb-6">
+                                为客户搭建完整的AI训练SOP流程，提高团队协作效率30%，确保项目质量和交付时间，建立标准化管理体系。
+                            </p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-400">流程标准化</span>
+                                <a href="#" class="text-primary hover:underline flex items-center">
+                                    查看详情 <i class="fa fa-arrow-right ml-2 text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工作流程 -->
+    <section id="workflow" class="py-24 bg-dark section">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center">工作流程</h2>
+            <div class="max-w-4xl mx-auto relative">
+                <!-- 时间线 -->
+                <div class="timeline-line hidden md:block"></div>
+                
+                <!-- 流程步骤 -->
+                <div class="space-y-12">
+                    <!-- 步骤1 -->
+                    <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+                        <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1">
+                            <h3 class="text-xl font-semibold mb-3 text-primary">需求分析</h3>
+                            <p class="text-gray-300">
+                                深入了解客户业务需求，明确AI模型的应用场景和目标，制定详细的项目计划和时间线。
+                            </p>
+                        </div>
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center z-10 order-1 md:order-2 glow">
+                            <span class="text-white font-semibold">1</span>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 order-3"></div>
+                    </div>
+                    
+                    <!-- 步骤2 -->
+                    <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+                        <div class="md:w-1/2 md:pr-12 order-1"></div>
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center z-10 order-2 glow">
+                            <span class="text-white font-semibold">2</span>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 order-3">
+                            <h3 class="text-xl font-semibold mb-3 text-primary">数据准备</h3>
+                            <p class="text-gray-300">
+                                收集、整理和清洗数据，进行数据标注和质量控制，确保训练数据的准确性和一致性。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 步骤3 -->
+                    <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+                        <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1">
+                            <h3 class="text-xl font-semibold mb-3 text-primary">模型训练</h3>
+                            <p class="text-gray-300">
+                                根据业务需求选择合适的模型架构，进行模型训练和参数调优，提高模型性能和泛化能力。
+                            </p>
+                        </div>
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center z-10 order-1 md:order-2 glow">
+                            <span class="text-white font-semibold">3</span>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 order-3"></div>
+                    </div>
+                    
+                    <!-- 步骤4 -->
+                    <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+                        <div class="md:w-1/2 md:pr-12 order-1"></div>
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center z-10 order-2 glow">
+                            <span class="text-white font-semibold">4</span>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 order-3">
+                            <h3 class="text-xl font-semibold mb-3 text-primary">模型评估</h3>
+                            <p class="text-gray-300">
+                                对训练后的模型进行全面评估，分析模型性能指标，确保模型满足业务需求和质量标准。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 步骤5 -->
+                    <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
+                        <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1">
+                            <h3 class="text-xl font-semibold mb-3 text-primary">部署与交付</h3>
+                            <p class="text-gray-300">
+                                将训练好的模型部署到生产环境，提供详细的文档和培训，确保客户能够顺利使用和维护模型。
+                            </p>
+                        </div>
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center z-10 order-1 md:order-2 glow">
+                            <span class="text-white font-semibold">5</span>
+                        </div>
+                        <div class="md:w-1/2 md:pl-12 order-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section id="contact" class="py-24 bg-darker section">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center">联系我</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- 联系信息 -->
+                    <div class="glass-effect p-8 rounded-xl">
+                        <h3 class="text-xl font-semibold mb-6">联系方式</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="text-primary text-xl mr-4 mt-1">
+                                    <i class="fa fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1">邮箱</h4>
+                                    <a href="mailto:964693291@qq.com" class="text-primary hover:underline">964693291@qq.com</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="text-primary text-xl mr-4 mt-1">
+                                    <i class="fa fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1">电话</h4>
+                                    <a href="tel:+8613169455206" class="text-primary hover:underline">+86  131 6945 5206</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="text-primary text-xl mr-4 mt-1">
+                                    <i class="fa fa-weixin"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1">微信</h4>
+                                    <a href="weixin://addfriend/xld964693291" class="text-primary hover:underline">xld964693291</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="text-primary text-xl mr-4 mt-1">
+                                    <i class="fa fa-github"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1">GitHub</h4>
+                                    <a href="https://github.com" class="text-primary hover:underline">github.com/aitrainer</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <h4 class="font-medium mb-4">社交平台</h4>
+                            <div class="flex space-x-4">
+                                <a href="weixin://profile/xld964693291" id="wechat-link" class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+                                    <i class="fa fa-weixin"></i>
+                                </a>
+                                <a href="https://github.com" class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+                                    <i class="fa fa-github"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+                                    <i class="fa fa-linkedin"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 联系表单 -->
+                    <div class="glass-effect p-8 rounded-xl">
+                        <h3 class="text-xl font-semibold mb-6">发送消息</h3>
+                        <form class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-sm font-medium mb-2">姓名</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 bg-dark border border-primary/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-white">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium mb-2">邮箱</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 bg-dark border border-primary/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-white">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium mb-2">消息</label>
+                                <textarea id="message" rows="4" class="w-full px-4 py-3 bg-dark border border-primary/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-white"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-primary text-white font-medium py-3 px-6 rounded-lg hover:bg-secondary transition-all">
+                                发送消息
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 微信二维码弹窗 -->
+    <div id="wechat-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="glass-effect rounded-xl p-6 max-w-md w-full">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold">添加微信</h3>
+                <button id="close-modal" class="text-gray-400 hover:text-white">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="text-center">
+                <p class="mb-4">扫码添加微信：xld964693291</p>
+                <div class="bg-white p-4 inline-block rounded-lg">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=WeChat%20QR%20code%20for%20user%20xld964693291%2C%20black%20and%20white%20QR%20code%2C%20clean%20background&image_size=square" alt="微信二维码" class="w-48 h-48">
+                </div>
+                <p class="mt-4 text-sm text-gray-400">或直接搜索微信号：xld964693291</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark py-12 section">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-xl font-bold">谢亮迪</h3>
+                    <p class="text-gray-400 mt-2">AI训练师 | 让模型更懂业务</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                        <i class="fa fa-weixin text-xl"></i>
+                    </a>
+                    <a href="https://github.com" class="text-gray-400 hover:text-primary transition-colors">
+                        <i class="fa fa-github text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                        <i class="fa fa-linkedin text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500">
+                <p>&copy; 2026 谢亮迪. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-effect', 'shadow-md');
+                navbar.classList.remove('bg-transparent');
+                // 更改文字颜色
+                const links = navbar.querySelectorAll('a');
+                links.forEach(link => {
+                    link.classList.remove('text-white/90', 'text-white');
+                    link.classList.add('text-white', 'hover:text-primary');
+                });
+                const menuToggle = navbar.querySelector('#menu-toggle');
+                menuToggle.classList.remove('text-white');
+                menuToggle.classList.add('text-white');
+                const logo = navbar.querySelector('a:first-child');
+                logo.classList.remove('text-white');
+                logo.classList.add('text-white');
+            } else {
+                navbar.classList.add('bg-transparent');
+                navbar.classList.remove('glass-effect', 'shadow-md');
+                // 恢复文字颜色
+                const links = navbar.querySelectorAll('a');
+                links.forEach(link => {
+                    link.classList.remove('text-white', 'hover:text-primary');
+                    link.classList.add('text-white/90', 'hover:text-white');
+                });
+                const menuToggle = navbar.querySelector('#menu-toggle');
+                menuToggle.classList.remove('text-white');
+                menuToggle.classList.add('text-white');
+                const logo = navbar.querySelector('a:first-child');
+                logo.classList.remove('text-white');
+                logo.classList.add('text-white');
+            }
+        });
+
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    // 关闭移动端菜单
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+
+        // 滚动动画
+        function handleScrollAnimation() {
+            const elements = document.querySelectorAll('.animate-slide-up');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (elementTop < windowHeight * 0.85) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // 初始调用
+        handleScrollAnimation();
+        // 滚动时调用
+        window.addEventListener('scroll', handleScrollAnimation);
+
+        // 进度条动画
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-bar');
+            progressBars.forEach(bar => {
+                const barTop = bar.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (barTop < windowHeight * 0.85 && !bar.classList.contains('animated')) {
+                    bar.classList.add('animated');
+                    const value = parseInt(bar.getAttribute('data-value'));
+                    const parent = bar.closest('div');
+                    const percentageElement = parent.querySelector('.text-accent');
+                    
+                    // 进度条填充动画
+                    let width = 0;
+                    const fillInterval = setInterval(() => {
+                        if (width >= value) {
+                            clearInterval(fillInterval);
+                        } else {
+                            width++;
+                            // 直接设置进度条的宽度
+                            const progressFill = bar.style;
+                            progressFill.setProperty('--width', width + '%');
+                            // 同步更新数字
+                            if (percentageElement) {
+                                percentageElement.textContent = width + '%';
+                            }
+                        }
+                    }, 20);
+                }
+            });
+        }
+
+        // 初始调用
+        animateProgressBars();
+        // 滚动时调用
+        window.addEventListener('scroll', animateProgressBars);
+
+        // 粒子背景效果
+        function createParticles() {
+            const canvas = document.getElementById('particles-bg');
+            const ctx = canvas.getContext('2d');
+            
+            // 设置画布大小
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            
+            // 创建粒子
+            const particles = [];
+            const particleCount = 150;
+            
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 3 + 1,
+                    speedX: Math.random() * 0.5 - 0.25,
+                    speedY: Math.random() * 0.5 - 0.25,
+                    opacity: Math.random() * 0.5 + 0.1
+                });
+            }
+            
+            // 动画循环
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                particles.forEach(particle => {
+                    ctx.fillStyle = `rgba(59, 130, 246, ${particle.opacity})`;
+                    ctx.beginPath();
+                    ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // 更新粒子位置
+                    particle.x += particle.speedX;
+                    particle.y += particle.speedY;
+                    
+                    // 边界检测
+                    if (particle.x < 0 || particle.x > canvas.width) {
+                        particle.speedX = -particle.speedX;
+                    }
+                    if (particle.y < 0 || particle.y > canvas.height) {
+                        particle.speedY = -particle.speedY;
+                    }
+                });
+                
+                // 绘制连接线
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < 100) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(59, 130, 246, ${0.1 * (1 - distance / 100)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                
+                requestAnimationFrame(animate);
+            }
+            
+            animate();
+        }
+        
+        // 视差滚动效果
+        function parallaxEffect() {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.section');
+            
+            parallaxElements.forEach((element, index) => {
+                const speed = 0.1 * (index + 1);
+                element.style.transform = `translateY(${scrolled * speed * 0.1}px)`;
+            });
+        }
+        
+        // 初始化
+        window.addEventListener('load', function() {
+            createParticles();
+            // 自动聚焦搜索输入框
+            document.getElementById('search-input').focus();
+        });
+        
+        // 视差滚动
+        window.addEventListener('scroll', parallaxEffect);
+
+        // AI词语搜索功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('search-input');
+            const searchBtn = document.getElementById('search-btn');
+            const searchResults = document.getElementById('search-results');
+            const loading = document.getElementById('loading');
+            const resultsContent = document.getElementById('results-content');
+            const clearBtn = document.getElementById('clear-btn');
+
+            // 模拟AI词语搜索数据
+            const mockData = {
+                '人工智能': {
+                    definition: '人工智能（Artificial Intelligence，简称AI）是研究、开发用于模拟、延伸和扩展人的智能的理论、方法、技术及应用系统的一门新的技术科学。',
+                    partOfSpeech: '名词',
+                    example: '人工智能技术正在改变我们的生活方式。',
+                    synonyms: ['AI', '智能科技'],
+                    antonyms: []
+                },
+                '机器学习': {
+                    definition: '机器学习是人工智能的一个分支，它使计算机系统能够从数据中学习并提高性能，而无需被明确编程。',
+                    partOfSpeech: '名词',
+                    example: '机器学习算法可以帮助预测股票市场走势。',
+                    synonyms: ['ML', '机器自学习'],
+                    antonyms: []
+                },
+                '深度学习': {
+                    definition: '深度学习是机器学习的一个分支，它使用多层神经网络来模拟人脑的学习过程，能够处理复杂的数据模式。',
+                    partOfSpeech: '名词',
+                    example: '深度学习在图像识别领域取得了重大突破。',
+                    synonyms: ['深度神经网络'],
+                    antonyms: []
+                },
+                '数据标注': {
+                    definition: '数据标注是为机器学习模型提供训练数据的过程，通过人工或半自动的方式为数据添加标签。',
+                    partOfSpeech: '名词',
+                    example: '高质量的数据标注是AI模型训练的基础。',
+                    synonyms: ['数据标记', '数据注释'],
+                    antonyms: []
+                },
+                '神经网络': {
+                    definition: '神经网络是一种模拟人脑神经元结构的计算模型，由大量相互连接的节点（神经元）组成，用于处理复杂的模式识别和决策任务。',
+                    partOfSpeech: '名词',
+                    example: '神经网络在语音识别和自然语言处理中得到广泛应用。',
+                    synonyms: ['人工神经网络'],
+                    antonyms: []
+                },
+                '自然语言处理': {
+                    definition: '自然语言处理（NLP）是人工智能的一个分支，研究如何使计算机能够理解、解释和生成人类语言。',
+                    partOfSpeech: '名词',
+                    example: '自然语言处理技术使智能助手能够理解用户的语音指令。',
+                    synonyms: ['NLP', '语言处理'],
+                    antonyms: []
+                },
+                '计算机视觉': {
+                    definition: '计算机视觉是人工智能的一个分支，研究如何使计算机能够理解和处理图像和视频数据。',
+                    partOfSpeech: '名词',
+                    example: '计算机视觉技术可以用于人脸识别和物体检测。',
+                    synonyms: ['机器视觉'],
+                    antonyms: []
+                },
+                '数据挖掘': {
+                    definition: '数据挖掘是从大量数据中提取有价值信息和模式的过程，是机器学习和人工智能的重要组成部分。',
+                    partOfSpeech: '名词',
+                    example: '数据挖掘技术可以帮助企业发现客户购买模式。',
+                    synonyms: ['数据探索', '知识发现'],
+                    antonyms: []
+                },
+                '算法': {
+                    definition: '算法是解决特定问题的一系列明确指令或步骤，在计算机科学中用于执行计算、数据处理和自动推理。',
+                    partOfSpeech: '名词',
+                    example: '排序算法可以快速整理大量数据。',
+                    synonyms: ['计算方法', '解题步骤'],
+                    antonyms: []
+                },
+                '大数据': {
+                    definition: '大数据是指规模巨大、类型多样且处理速度要求高的数据集合，需要专门的技术和工具进行分析和处理。',
+                    partOfSpeech: '名词',
+                    example: '大数据分析可以帮助企业做出更明智的决策。',
+                    synonyms: ['海量数据'],
+                    antonyms: []
+                }
+            };
+
+            // 搜索功能
+            function searchWord() {
+                const word = searchInput.value.trim();
+                if (!word) return;
+
+                // 显示加载动画
+                loading.classList.remove('hidden');
+                resultsContent.classList.add('hidden');
+                searchResults.classList.remove('hidden');
+
+                // 模拟API请求延迟
+                setTimeout(() => {
+                    loading.classList.add('hidden');
+                    resultsContent.classList.remove('hidden');
+
+                    // 检查是否有精确匹配的词语
+                    if (mockData[word]) {
+                        const data = mockData[word];
+                        displayResults(word, data);
+                    } else {
+                        // 尝试模糊搜索
+                        const fuzzyResults = fuzzySearch(word);
+                        if (fuzzyResults.length > 0) {
+                            // 显示模糊搜索结果
+                            let resultsHTML = '<div class="space-y-4">';
+                            fuzzyResults.forEach((result, index) => {
+                                const data = mockData[result];
+                                resultsHTML += `
+                                    <div class="border-b border-gray-700 pb-3 ${index === fuzzyResults.length - 1 ? 'border-0' : ''}">
+                                        <h3 class="text-lg font-semibold text-accent">${result}</h3>
+                                        <p class="text-sm text-white mt-1">${data.definition.substring(0, 100)}...</p>
+                                    </div>
+                                `;
+                            });
+                            resultsHTML += '</div>';
+                            resultsContent.innerHTML = resultsHTML;
+                        } else {
+                            // 显示未找到结果
+                            resultsContent.innerHTML = `
+                                <div class="text-center py-4">
+                                    <p class="text-gray-400">未找到词语 "${word}" 的定义</p>
+                                    <p class="text-sm text-gray-500 mt-2">请尝试搜索其他词语，如：人工智能、机器学习、深度学习、数据标注、神经网络、自然语言处理</p>
+                                </div>
+                            `;
+                        }
+                    }
+                }, 1000);
+            }
+
+            // 模糊搜索功能
+            function fuzzySearch(query) {
+                const results = [];
+                const lowerQuery = query.toLowerCase();
+                
+                // 遍历所有词语
+                for (const word in mockData) {
+                    if (mockData.hasOwnProperty(word)) {
+                        // 检查词语是否包含查询字符串
+                        if (word.toLowerCase().includes(lowerQuery)) {
+                            results.push(word);
+                        }
+                        // 检查近义词是否包含查询字符串
+                        const synonyms = mockData[word].synonyms;
+                        for (const synonym of synonyms) {
+                            if (synonym.toLowerCase().includes(lowerQuery)) {
+                                if (!results.includes(word)) {
+                                    results.push(word);
+                                }
+                                break;
+                            }
+                        }
+                    }
+                }
+                
+                return results;
+            }
+
+            // 显示搜索结果
+            function displayResults(word, data) {
+                resultsContent.innerHTML = `
+                    <div class="space-y-3">
+                        <h3 class="text-xl font-semibold text-accent">${word}</h3>
+                        <div>
+                            <span class="text-sm text-gray-400">词性：</span>
+                            <span class="text-white">${data.partOfSpeech}</span>
+                        </div>
+                        <div>
+                            <span class="text-sm text-gray-400">释义：</span>
+                            <p class="text-white mt-1">${data.definition}</p>
+                        </div>
+                        <div>
+                            <span class="text-sm text-gray-400">例句：</span>
+                            <p class="text-white mt-1">${data.example}</p>
+                        </div>
+                        ${data.synonyms.length > 0 ? `
+                            <div>
+                                <span class="text-sm text-gray-400">近义词：</span>
+                                <p class="text-white mt-1">${data.synonyms.join('、')}</p>
+                            </div>
+                        ` : ''}
+                        ${data.antonyms.length > 0 ? `
+                            <div>
+                                <span class="text-sm text-gray-400">反义词：</span>
+                                <p class="text-white mt-1">${data.antonyms.join('、')}</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            // 清空搜索
+            function clearSearch() {
+                searchInput.value = '';
+                searchResults.classList.add('hidden');
+                searchInput.focus();
+            }
+
+            // 事件监听
+            searchBtn.addEventListener('click', searchWord);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchWord();
+                }
+            });
+            clearBtn.addEventListener('click', clearSearch);
+
+            // 点击页面其他地方关闭搜索结果
+            document.addEventListener('click', function(e) {
+                if (!searchResults.contains(e.target) && !searchInput.contains(e.target) && !searchBtn.contains(e.target)) {
+                    searchResults.classList.add('hidden');
+                }
+            });
+        });
+
+        // 微信二维码弹窗功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const wechatLink = document.getElementById('wechat-link');
+            const wechatModal = document.getElementById('wechat-modal');
+            const closeModal = document.getElementById('close-modal');
+
+            // 判断是否为移动设备
+            function isMobileDevice() {
+                return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            }
+
+            // 微信图标点击事件
+            wechatLink.addEventListener('click', function(e) {
+                if (!isMobileDevice()) {
+                    e.preventDefault();
+                    wechatModal.classList.remove('hidden');
+                }
+                // 移动端会自动跳转，不需要阻止默认行为
+            });
+
+            // 关闭弹窗
+            closeModal.addEventListener('click', function() {
+                wechatModal.classList.add('hidden');
+            });
+
+            // 点击弹窗外部关闭
+            wechatModal.addEventListener('click', function(e) {
+                if (e.target === wechatModal) {
+                    wechatModal.classList.add('hidden');
+                }
+            });
+        });
+
+        // 回到顶部按钮功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const backToTopButton = document.getElementById('back-to-top');
+
+            // 滚动显示/隐藏按钮
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.remove('hidden');
+                } else {
+                    backToTopButton.classList.add('hidden');
+                }
+            });
+
+            // 点击回到顶部
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+    <!-- 回到顶部按钮 -->
+    <button id="back-to-top" class="fixed right-5 bottom-12 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shadow-lg hover:bg-secondary transition-all z-50 hidden md:w-12 md:h-12 w-9 h-9">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+</body>
+</html>
